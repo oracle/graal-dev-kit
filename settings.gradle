@@ -26,6 +26,7 @@ enableFeaturePreview 'TYPESAFE_PROJECT_ACCESSORS'
 
 String[] fileLines = new File(rootProject.projectDir.absoluteFile, 'gradle/templates.versions.toml').text.split('\n')
 String micronautPlatformVersion = fileLines.find { it.contains('micronaut-platform') }.split('=')[1].replace('"', '').strip()
+String micronautCoreVersion = fileLines.find { it.split('=', 2)[0].trim() == 'micronaut-core' }.split('"')[1]
 
 dependencyResolutionManagement {
     repositories {
@@ -36,6 +37,7 @@ dependencyResolutionManagement {
     versionCatalogs {
         mnLibs {
             from "io.micronaut.platform:micronaut-platform:$micronautPlatformVersion"
+            version('micronaut-core', micronautCoreVersion)
         }
         templateLibs {
             from(files('gradle/templates.versions.toml'))
