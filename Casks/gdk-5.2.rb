@@ -1,8 +1,8 @@
 cask 'gdk-5.2' do
     arch arm: 'aarch64'
 
-    version '5.2.9'
-    sha256 arm: '4daba6c280144ed25ce0ea7a41f00e74f9cf916483fb77f9c8fa8b3001e7f160'
+    version '5.2.10'
+    sha256 arm: '839f3da9d1531502aa14354d97d1358b825e50a73c0bb5476323f80a2634e912'
 
     url "https://github.com/oracle/graal-dev-kit/releases/download/#{version}/gdk-cli-#{version}-macos-#{arch}.tar.gz"
     name 'Graal Development Kit for Micronaut'
